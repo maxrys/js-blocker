@@ -5,10 +5,36 @@
 
 import SwiftUI
 
-struct About: View {
+struct AboutView: View {
 
-    @Environment(\.colorScheme) internal var colorScheme
-    @Environment(\.openURL) var openURL
+    static let WINDOW_ABOUT_ID = "about"
+    static let WINDOW_ABOUT_TITLE_LOCALIZED = String(format: NSLocalizedString("About %@" , comment: ""), NSApplication.appNameLocalized)
+
+    static func menuCommand(_ delegate: ThisAppDelegate) -> some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button(Self.WINDOW_ABOUT_TITLE_LOCALIZED) {
+                Self.showWindowAbout(delegate)
+            }
+        }
+    }
+
+    static func showWindowAbout(_ delegate: ThisAppDelegate) {
+        if let windowAbout = NSWindow.customWindows[Self.WINDOW_ABOUT_ID] {
+            windowAbout.show()
+        } else {
+            _ = NSWindow.makeNewOrShowExisting(
+                ID   : Self.WINDOW_ABOUT_ID,
+                title: Self.WINDOW_ABOUT_TITLE_LOCALIZED,
+                styleMask: [.titled, .closable, .miniaturizable],
+                size: CGSize(width: 300, height: 100),
+                delegate: delegate,
+                view: Self()
+            )
+        }
+    }
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openURL)     private var openURL
 
     @State private var mainViewSize: CGSize = .zero
 
@@ -27,7 +53,7 @@ struct About: View {
                 )
         }
         .windowChamelionBackground(
-            windowID: ThisApp.WINDOW_ABOUT_ID,
+            windowID: Self.WINDOW_ABOUT_ID,
             isIgnoreSafeArea: false
         )
     }
@@ -144,7 +170,7 @@ struct About_Previews: PreviewProvider {
 
     static var previews: some View {
         Previewer(spacing: 0) {
-            About()
+            AboutView()
                 .padding(1)
                 .background(Color.blue)
                 .frame(width: 600)

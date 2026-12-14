@@ -133,25 +133,49 @@ private struct SelectAllShortcutModifier: ViewModifier {
     
 }
 
+/* ################################# */
+/* ### windowChamelionBackground ### */
+/* ################################# */
+
+enum MaterialPolyfill {
+
+    case regular
+    case thick
+    case thin
+    case ultraThin
+    case ultraThick
+
+    @available(macOS 12.0, *) public var origin: Material {
+        switch self {
+            case .regular: .regularMaterial
+            case .thick: .thickMaterial
+            case .thin: .thinMaterial
+            case .ultraThin: .ultraThinMaterial
+            case .ultraThick: .ultraThickMaterial
+        }
+    }
+
+}
+
 extension View {
 
     @ViewBuilder func windowChamelionBackground(
-        windowID                   : String? = nil,
-        backgroundTint             : Color = .NS[.windowBackgroundColor].opacity(0.7),
-        backgroundTintDark         : Color = .NS[.windowBackgroundColor].opacity(0.7),
-        backgroundColorFallback    : Color = .NS[.windowBackgroundColor],
-        backgroundColorDarkFallback: Color = .NS[.windowBackgroundColor],
-        isIgnoreSafeArea: Bool = true
+        windowID          : String? = nil,
+        isIgnoreSafeArea  : Bool = true,
+        backgroundTint    : Color = .NS[.windowBackgroundColor],
+        backgroundTintDark: Color = .NS[.windowBackgroundColor],
+        opacity           : Double = 0.7,
+        opacityDark       : Double = 0.7,
+        material          : MaterialPolyfill = .ultraThin
     ) -> some View {
-        self.ignoresSafeArea(
-                isIgnore: isIgnoreSafeArea
-            )
+        self.ignoresSafeArea(isIgnore: isIgnoreSafeArea)
             .background(
                 ChamelionBackground(
-                    backgroundTint             : backgroundTint,
-                    backgroundTintDark         : backgroundTintDark,
-                    backgroundColorFallback    : backgroundColorFallback,
-                    backgroundColorDarkFallback: backgroundColorDarkFallback
+                    backgroundTint             : backgroundTint    .opacity(opacity),
+                    backgroundTintDark         : backgroundTintDark.opacity(opacityDark),
+                    backgroundColorFallback    : backgroundTint,
+                    backgroundColorDarkFallback: backgroundTintDark,
+                    material                   : material
                 )
             )
             .onAppear {
@@ -172,12 +196,13 @@ struct ChamelionBackground: View {
     let backgroundTintDark: Color
     let backgroundColorFallback: Color
     let backgroundColorDarkFallback: Color
+    let material: MaterialPolyfill
 
     public var body: some View {
         if #available(macOS 12.0, *) {
             if (self.colorScheme == .dark)
-                 { Rectangle().fill(.ultraThinMaterial).overlayPolyfill { self.backgroundTintDark } }
-            else { Rectangle().fill(.ultraThinMaterial).overlayPolyfill { self.backgroundTint     } }
+                 { Rectangle().fill(material.origin).overlayPolyfill { self.backgroundTintDark } }
+            else { Rectangle().fill(material.origin).overlayPolyfill { self.backgroundTint     } }
         } else {
             if (self.colorScheme == .dark)
                  { self.backgroundColorDarkFallback }

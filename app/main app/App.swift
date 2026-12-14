@@ -30,8 +30,6 @@ final class ThisAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     static let WINDOW_MAIN_TITLE_LOCALIZED = NSLocalizedString("JS Blocker", comment: "")
     static let WINDOW_MAIN_ID = "main"
-    static let WINDOW_ABOUT_TITLE_LOCALIZED = String(format: NSLocalizedString("About %@" , comment: ""), NSApplication.appNameLocalized)
-    static let WINDOW_ABOUT_ID = "about"
 
     static let messageBoxAddress: MessageBoxAddress = .local(boxID: MessageBoxID(0))
     static let messageIDForCurrentOperation: MessageID = 0
@@ -45,31 +43,12 @@ final class ThisAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if #available(macOS 13.0, *) {
             return Group {
                 Window(Self.WINDOW_MAIN_TITLE_LOCALIZED, id: Self.WINDOW_MAIN_ID) { MainScene() }
-                    .commands { self.menuCommand_showAbout }
+                    .commands { AboutView.menuCommand(self.appDelegate) }
             }
         } else {
             return Group {
                 WindowGroup { MainScene() }
-                    .commands { self.menuCommand_showAbout }
-            }
-        }
-    }
-
-    private var menuCommand_showAbout: some Commands {
-        CommandGroup(replacing: .appInfo) {
-            Button(Self.WINDOW_ABOUT_TITLE_LOCALIZED) {
-                if let windowAbout = NSWindow.customWindows[Self.WINDOW_ABOUT_ID] {
-                    windowAbout.show()
-                } else {
-                    _ = NSWindow.makeNewOrShowExisting(
-                        ID   : Self.WINDOW_ABOUT_ID,
-                        title: Self.WINDOW_ABOUT_TITLE_LOCALIZED,
-                        styleMask: [.titled, .closable, .miniaturizable],
-                        size: CGSize(width: 300, height: 100),
-                        delegate: self.appDelegate,
-                        view: About()
-                    )
-                }
+                    .commands { AboutView.menuCommand(self.appDelegate) }
             }
         }
     }
