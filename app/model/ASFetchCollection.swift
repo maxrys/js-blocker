@@ -1,6 +1,6 @@
 
 /* ################################################################## */
-/* ### Copyright © 2024—2026 Maxim Rysevets. All rights reserved. ### */
+/* ### Copyright © 2024—2027 Maxim Rysevets. All rights reserved. ### */
 /* ################################################################## */
 
 typealias ASFetchCollection = Array<ASFetchItem>

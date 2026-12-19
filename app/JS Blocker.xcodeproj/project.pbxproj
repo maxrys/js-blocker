@@ -1408,7 +1408,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_ENTITLEMENTS = rules/rules.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -1416,14 +1416,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = rules/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "JS Blocker Rules";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2026 Maxim Rysevets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2027 Maxim Rysevets";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 3.3;
+				MARKETING_VERSION = 3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "maxrys.js-blocker.rules";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -1441,7 +1441,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_ENTITLEMENTS = rules/rules.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -1449,14 +1449,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = rules/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "JS Blocker Rules";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2026 Maxim Rysevets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2027 Maxim Rysevets";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 3.3;
+				MARKETING_VERSION = 3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "maxrys.js-blocker.rules";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -1599,7 +1599,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = popup/popup.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1609,14 +1609,14 @@
 				INFOPLIST_FILE = popup/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "JS Blocker Popup";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2026 Maxim Rysevets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2027 Maxim Rysevets";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 3.3;
+				MARKETING_VERSION = 3.4;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -1634,7 +1634,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = popup/popup.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1644,14 +1644,14 @@
 				INFOPLIST_FILE = popup/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "JS Blocker Popup";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2026 Maxim Rysevets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2027 Maxim Rysevets";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 3.3;
+				MARKETING_VERSION = 3.4;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -1672,7 +1672,7 @@
 				CODE_SIGN_ENTITLEMENTS = "main app/app.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1684,13 +1684,13 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "JS Blocker";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2026 Maxim Rysevets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2027 Maxim Rysevets";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 3.3;
+				MARKETING_VERSION = 3.4;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -1712,7 +1712,7 @@
 				CODE_SIGN_ENTITLEMENTS = "main app/app.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 34;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1724,13 +1724,13 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "JS Blocker";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2026 Maxim Rysevets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2024—2027 Maxim Rysevets";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 3.3;
+				MARKETING_VERSION = 3.4;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
