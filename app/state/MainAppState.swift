@@ -9,9 +9,8 @@ import SafariServices
 
 final class MainAppState: ObservableObject {
 
-    static let TIMER_DELAY: Double = 5.0
-
-    static public private(set) var shared = MainAppState()
+    static public let TIMER_DELAY: Double = 5.0
+    static public let shared = MainAppState()
 
     public func getBinding<T>(_ propertyName: WritableKeyPath<MainAppState, T>) -> Binding<T> {
         var instance = self; return Binding(
@@ -41,7 +40,7 @@ final class MainAppState: ObservableObject {
         }
     }
 
-    private /* singleton */ init() {
+    private init() { /* singleton */
         self.itemsInit()
         self.timer = Timer.Custom(
             repeats: .infinity,

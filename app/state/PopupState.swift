@@ -9,9 +9,8 @@ import SafariServices
 
 final class PopupState: ObservableObject {
 
-    static let TIMER_DELAY: Double = 1.0
-
-    static public private(set) var shared = PopupState()
+    static public let TIMER_DELAY: Double = 1.0
+    static public let shared = PopupState()
 
     @Published var page: SFSafariPage? = nil
     @Published var domain: CurrentDomainName? = nil
@@ -30,7 +29,7 @@ final class PopupState: ObservableObject {
 
     private var timer: Timer.Custom!
 
-    private /* singleton */ init() {
+    private init() { /* singleton */
         self.timer = Timer.Custom(
             repeats: .infinity,
             delay: Self.TIMER_DELAY,
