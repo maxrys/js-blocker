@@ -180,52 +180,41 @@ struct DomainRuleExactPanel: View {
 
 struct DomainRuleExactPanel_Previews: PreviewProvider {
 
-    struct ViewWithState: View {
-
-        @ObservedObject static private var match = ValueState<UInt>(0, onChangeBefore: { value in
-            switch value {
-                case 0:
-                    PopupState.shared.match = nil
-                    PopupState.shared.domain = nil
-                    PopupState.shared.ruleExact = ""
-                    PopupState.shared.rulesWildcard = []
-                case 1:
-                    PopupState.shared.match = .noOne
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                case 2:
-                    PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                case 3:
-                    PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                default: break
-            }
-        })
-
-        var body: some View {
-            VStack(spacing: 0) {
-                DomainRuleExactPanel()
-                    .background(Color.popup.ruleExactBackground)
-                PreviewMode(
-                    title: "match",
-                    state: Self.match,
-                    modes: ["nil", "noOne", "exact", "wildcard"]
-                )
-            }.frame(
-                width: Popup.FRAME_WIDTH
-            )
-        }
-
-    }
-
     static var previews: some View {
-        ViewWithState()
+        VStack(spacing: 0) {
+            DomainRuleExactPanel()
+                .background(Color.popup.ruleExactBackground)
+            PreviewMode(
+                title: "match",
+                modes: ["nil", "noOne", "exact", "wildcard"]
+            ) { index in
+                switch index {
+                    case 0:
+                        PopupState.shared.match = nil
+                        PopupState.shared.domain = nil
+                        PopupState.shared.ruleExact = ""
+                        PopupState.shared.rulesWildcard = []
+                    case 1:
+                        PopupState.shared.match = .noOne
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                    case 2:
+                        PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                    case 3:
+                        PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                    default: break
+                }
+            }
+        }.frame(
+            width: Popup.FRAME_WIDTH
+        )
     }
 
 }

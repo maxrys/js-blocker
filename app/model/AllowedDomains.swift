@@ -82,7 +82,7 @@ public class AllowedDomains: NSManagedObject {
             request.predicate = NSPredicate(format: "name ==[c] %@", name)
             let result = try Storage.context.fetch(request)
             return result.first.ifNil(defaultValue: nil) { first in
-                ADFetchItem(item: first)
+                ADFetchItem(modelItem: first)
             }
         } catch {
             Logger.customLog("Model \(SELF.stringName).select() error: \(error).")
@@ -120,7 +120,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    @MainActor static func insert(name: DomainName, type: String = MATCH_TYPE_STRING_EXACT, expiresAt: Int64 = 0, createdAt: Int64? = nil, isVersioningDisabled: Bool = false) -> ExecuteResult {
+    @MainActor @discardableResult static func insert(name: DomainName, type: String = MATCH_TYPE_STRING_EXACT, expiresAt: Int64 = 0, createdAt: Int64? = nil, isVersioningDisabled: Bool = false) -> ExecuteResult {
         let newObject = SELF(context: Storage.context)
             newObject.name        = name
             newObject.nameDecoded = name.decodePunycode()
@@ -130,7 +130,7 @@ public class AllowedDomains: NSManagedObject {
         do {
             try Storage.context.save()
             if (!isVersioningDisabled) {
-            _ = EntityVersions.versionIncrement(SELF.stringName)
+                EntityVersions.versionIncrement(SELF.stringName)
             }
             return .success(affected: 1)
         } catch {
@@ -140,7 +140,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    @MainActor static func delete(_ names: [DomainName]) -> ExecuteResult {
+    @MainActor @discardableResult static func delete(_ names: [DomainName]) -> ExecuteResult {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             request.predicate = NSPredicate(format: "name IN %@", names)
@@ -153,8 +153,8 @@ public class AllowedDomains: NSManagedObject {
                     fromRemoteContextSave: [NSDeletedObjectsKey: affectedIDs],
                     into: [Storage.context]
                 )
-                names.forEach { name in _ = AllowedScripts.delete(domain: name) }
-            _ = EntityVersions.versionIncrement(SELF.stringName)
+                names.forEach { name in AllowedScripts.delete(domain: name) }
+                EntityVersions.versionIncrement(SELF.stringName)
             }
             return .success(
                 affected: affectedIDs.count
@@ -165,7 +165,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    @MainActor static func sanitize() -> ExecuteResult {
+    @MainActor @discardableResult static func sanitize() -> ExecuteResult {
         do {
             let selectRequest = NSFetchRequest<SELF>(entityName: SELF.stringName)
             selectRequest.predicate = NSPredicate(format: "(expiresAt <> 0) AND (expiresAt < %@)", NSNumber(value: Date.timestamp.int64))
@@ -182,8 +182,8 @@ public class AllowedDomains: NSManagedObject {
                         fromRemoteContextSave: [NSDeletedObjectsKey: affectedIDs],
                         into: [Storage.context]
                     )
-                    names.forEach { name in _ = AllowedScripts.delete(domain: name) }
-                _ = EntityVersions.versionIncrement(SELF.stringName)
+                    names.forEach { name in AllowedScripts.delete(domain: name) }
+                    EntityVersions.versionIncrement(SELF.stringName)
                 }
                 return .success(
                     affected: affectedIDs.count

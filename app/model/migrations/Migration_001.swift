@@ -29,7 +29,7 @@ public class Migration_001: NSManagedObject {
         }
     }
 
-    @MainActor static func insertIsCompleted() -> ExecuteResult {
+    @MainActor @discardableResult static func insertIsCompleted() -> ExecuteResult {
         let newObject = SELF(context: Storage.context)
             newObject.isCompleted = true
         do {

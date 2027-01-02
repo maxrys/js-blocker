@@ -24,7 +24,7 @@ import CoreData
                     if case .failure = result { Logger.customLog("migration_001(): failure for record (name = \(source.name), type = \(source.isGlobal ? MATCH_TYPE_STRING_WILDCARD : MATCH_TYPE_STRING_EXACT), expiresAt = \(source.expiresAt))") }
                 }
             }
-            _ = Migration_001.insertIsCompleted()
+            Migration_001.insertIsCompleted()
             return true
         }
         return false

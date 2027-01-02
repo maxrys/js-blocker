@@ -224,7 +224,7 @@ struct ExportImportItems<Item>: Codable where Item: ExportImportItemProtocol & C
                 /* import scripts */
                 if (item.type == MATCH_TYPE_STRING_EXACT_SCRIPT ||
                     item.type == MATCH_TYPE_STRING_WILDCARD_SCRIPT) {
-                    _ = AllowedScripts.delete(domain: item.name)
+                    AllowedScripts.delete(domain: item.name)
                     item.scripts?.forEach { (frameDomain: FrameDomainName, urls: [URLString]) in
                         urls.forEach { url in
                             let insertScriptResult = AllowedScripts.insert(

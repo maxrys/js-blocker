@@ -83,7 +83,7 @@ public class EntityVersions: NSManagedObject {
         }
     }
 
-    @MainActor static func versionIncrement(_ name: String) ->Int64? {
+    @MainActor @discardableResult static func versionIncrement(_ name: String) ->Int64? {
         do {
             var version: Int64 = 0
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)

@@ -7,7 +7,7 @@ import SwiftUI
 
 @MainActor final class UserDefaultsState: ObservableObject {
 
-    static public private(set) var shared = UserDefaultsState()
+    static public let shared = UserDefaultsState()
 
     static var isAppLaunchedOnce_direct: Bool {
         get { UserDefaults(suiteName: GROUP_NAME)?.bool(forKey: "isAppLaunchedOnce") ?? false }

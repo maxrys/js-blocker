@@ -22,7 +22,7 @@ struct AboutView: View {
         if let windowAbout = NSWindow.customWindows[Self.WINDOW_ABOUT_ID] {
             windowAbout.show()
         } else {
-            _ = NSWindow.makeNewOrShowExisting(
+            NSWindow.makeNewOrShowExisting(
                 ID   : Self.WINDOW_ABOUT_ID,
                 title: Self.WINDOW_ABOUT_TITLE_LOCALIZED,
                 styleMask: [.titled, .closable, .miniaturizable],

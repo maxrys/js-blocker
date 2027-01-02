@@ -9,7 +9,7 @@ typealias ADFetchCollection = Array<ADFetchItem>
 extension ADFetchCollection {
 
     mutating func appendUnique(_ item: AllowedDomains) {
-        let newItem = ADFetchItem(item: item)
+        let newItem = ADFetchItem(modelItem: item)
         if !self.contains(newItem) {
             self.append  (newItem)
         }

@@ -31,12 +31,12 @@ struct ADFetchItem: Equatable {
         self.expiresAt   = expiresAt
     }
 
-    init(item: AllowedDomains) {
-        self.name        = item.name
-        self.nameDecoded = item.nameDecoded
-        self.type        = item.type
-        self.createdAt   = item.createdAt
-        self.expiresAt   = item.expiresAt
+    init(modelItem: AllowedDomains) {
+        self.name        = modelItem.name
+        self.nameDecoded = modelItem.nameDecoded
+        self.type        = modelItem.type
+        self.createdAt   = modelItem.createdAt
+        self.expiresAt   = modelItem.expiresAt
     }
 
     public var strictJSON: String {

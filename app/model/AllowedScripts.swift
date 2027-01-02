@@ -55,7 +55,7 @@ public class AllowedScripts: NSManagedObject {
         }
     }
 
-    @MainActor static func insert(domain: DomainName, frameDomain: DomainName, url: String, createdAt: Int64? = nil) -> ExecuteResult {
+    @MainActor @discardableResult static func insert(domain: DomainName, frameDomain: DomainName, url: String, createdAt: Int64? = nil) -> ExecuteResult {
         let newObject = SELF(context: Storage.context)
             newObject.domain      = domain
             newObject.frameDomain = frameDomain
@@ -63,7 +63,7 @@ public class AllowedScripts: NSManagedObject {
             newObject.createdAt   = createdAt ?? Int64(Date.timestamp)
         do {
             try Storage.context.save()
-            _ = EntityVersions.versionIncrement(SELF.stringName)
+            EntityVersions.versionIncrement(SELF.stringName)
             return .success(affected: 1)
         } catch {
             Storage.context.delete(newObject)
@@ -72,7 +72,7 @@ public class AllowedScripts: NSManagedObject {
         }
     }
 
-    @MainActor static func delete(domain: DomainName, frameDomain: DomainName? = nil, url: String? = nil) -> ExecuteResult {
+    @MainActor @discardableResult static func delete(domain: DomainName, frameDomain: DomainName? = nil, url: String? = nil) -> ExecuteResult {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             request.predicate = {
@@ -92,7 +92,7 @@ public class AllowedScripts: NSManagedObject {
                     fromRemoteContextSave: [NSDeletedObjectsKey: affectedIDs],
                     into: [Storage.context]
                 )
-            _ = EntityVersions.versionIncrement(SELF.stringName)
+                EntityVersions.versionIncrement(SELF.stringName)
             }
             return .success(
                 affected: affectedIDs.count
@@ -124,8 +124,6 @@ public class AllowedScripts: NSManagedObject {
                 Logger.customLog("""
 
                 Storage Dump for \"\(SELF.stringName)\":
-                >> =================================================================================================
-                >> domain + frame domain + url + created at                 
                 >> =================================================================================================
                 """)
 

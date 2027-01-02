@@ -7,87 +7,87 @@ import SwiftUI
 
 struct TableCustom: View {
 
-    enum SelectionType {
-        case single
-        case multiple
+    enum Selection {
+        case single  (Binding<UInt?>)
+        case multiple(Binding<Set<UInt>>)
         case none
     }
 
     @Environment(\.colorScheme) private var colorScheme
-    @Binding private var selectedRows: Set<Int>
-    @State private var lastSelectedRow: Int = 0
+    @State private var lastSelected: UInt? = nil
     @State private var appIsFocused: Bool = true
 
-    private let isVisibleHeader: Bool
+    private let selection: Selection
     private let windowID: String?
+    private let isVisibleHeader: Bool
     private let isFocusable: Bool
     private let isScrollable: Bool
-    private let selectionType: SelectionType
     private let headCellPadding: EdgeInsets
     private let bodyCellPadding: EdgeInsets
     private let headCells: [TableCustom_HeadCell]
     private let bodyCells: [AnyView]
 
-    private var rowsCount: Int {
-        self.bodyCells.count / self.headCells.count
-    }
+    private var headCellsCount: UInt { UInt(self.headCells.count) }
+    private var bodyCellsCount: UInt { UInt(self.bodyCells.count) }
+    private var rowsCount: UInt { self.bodyCellsCount / self.headCellsCount }
 
-    init(
-        selected selectedRows: Binding<Set<Int>> = .constant([]),
+    init?(
+        selection: Selection = .none,
         windowID: String? = nil,
         isVisibleHeader: Bool = true,
         isFocusable: Bool = true,
         isScrollable: Bool = true,
-        selectionType: SelectionType = .multiple,
         headCellPadding: EdgeInsets = .init(top: 7, leading: 10, bottom: 7, trailing: 10),
-        bodyCellPadding: EdgeInsets = .init(top: 4, leading: 8, bottom: 4, trailing: 8),
+        bodyCellPadding: EdgeInsets = .init(top: 4, leading:  8, bottom: 4, trailing:  8),
         @ViewBuilderArray<TableCustom_HeadCell> head headCells: () -> [TableCustom_HeadCell],
         bodyAsArray bodyCells: [any View]
     ) {
-        self._selectedRows = selectedRows
+        let resolvedHeadCells = headCells()
+        guard !resolvedHeadCells.isEmpty else { return nil }
+        self.selection = selection
         self.windowID = windowID
         self.isVisibleHeader = isVisibleHeader
         self.isFocusable = isFocusable
         self.isScrollable = isScrollable
-        self.selectionType = selectionType
         self.headCellPadding = headCellPadding
         self.bodyCellPadding = bodyCellPadding
-        self.headCells = headCells()
+        self.headCells = resolvedHeadCells
         self.bodyCells = bodyCells.map({ item in
             AnyView(item)
         })
     }
 
-    init(
-        selected selectedRows: Binding<Set<Int>> = .constant([]),
+    init?(
+        selection: Selection = .none,
         windowID: String? = nil,
         isVisibleHeader: Bool = true,
         isFocusable: Bool = true,
         isScrollable: Bool = true,
-        selectionType: SelectionType = .multiple,
         headCellPadding: EdgeInsets = .init(top: 7, leading: 10, bottom: 7, trailing: 10),
-        bodyCellPadding: EdgeInsets = .init(top: 4, leading: 8, bottom: 4, trailing: 8),
+        bodyCellPadding: EdgeInsets = .init(top: 4, leading:  8, bottom: 4, trailing:  8),
         @ViewBuilderArray<TableCustom_HeadCell> head headCells: () -> [TableCustom_HeadCell],
         @ViewBuilderArray<View> bodyAsViews bodyCells: () -> [any View]
     ) {
-        self._selectedRows = selectedRows
+        let resolvedHeadCells = headCells()
+        guard !resolvedHeadCells.isEmpty else { return nil }
+        self.selection = selection
         self.windowID = windowID
         self.isVisibleHeader = isVisibleHeader
         self.isFocusable = isFocusable
         self.isScrollable = isScrollable
-        self.selectionType = selectionType
         self.headCellPadding = headCellPadding
         self.bodyCellPadding = bodyCellPadding
-        self.headCells = headCells()
+        self.headCells = resolvedHeadCells
         self.bodyCells = bodyCells().map { item in
             AnyView(item)
         }
     }
 
     private var gridColumns: [GridItem] {
-        (0 ... self.headCells.count - 1).compactMap { index in
-            guard let cell = self.headCells[safe: index] else { return nil }
-            return GridItem(cell.size, spacing: cell.spacing, alignment: cell.alignment)
+        (0 ... self.headCellsCount - 1).reduce(into: [GridItem]()) { result, index in
+            if let cell = self.headCells[safe: index] {
+                result.append(GridItem(cell.size, spacing: cell.spacing, alignment: cell.alignment))
+            }
         }
     }
 
@@ -117,17 +117,23 @@ struct TableCustom: View {
             /* MARK: Body */
 
             let bodyGrid = LazyVGrid(columns: gridColumns, spacing: 0) {
-                ForEach(self.bodyCells.indices, id: \.self) { index in
+                ForEach(0 ..< self.bodyCellsCount, id: \.self) { index in
                     if let cell = self.bodyCells[safe: index] {
-                        let rowIndex = index / self.headCells.count
-                        let colIndex = index % self.headCells.count
-                        let isSelected = self.selectedRows.contains(rowIndex)
+                        let rowIndex = index / self.headCellsCount
+                        let colIndex = index % self.headCellsCount
                         let isEven = rowIndex % 2 == 0
+                        let isSelected: Bool = {
+                            switch (self.selection) {
+                                case .multiple(let binding): return binding.wrappedValue.contains(rowIndex)
+                                case .single  (let binding): return binding.wrappedValue == rowIndex
+                                case .none: return false
+                            }
+                        }()
                         cell.id(index)
                             .padding(self.bodyCellPadding)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: self.headCells[safe: colIndex]?.alignment ?? .center)
-                            .foregroundPolyfill(Color.tableCustom.rowTextColor(isSelected, self.appIsFocused))
-                            .background(Color.tableCustom.rowBackgroundColor(isSelected, isEven, self.appIsFocused))
+                            .foregroundPolyfill(Color.tableCustom.rowTextColor(isSelected, self.appIsFocused, self.colorScheme))
+                            .background(Color.tableCustom.rowBackgroundColor(isSelected, isEven, self.appIsFocused, self.colorScheme))
                             .onTapGesture { self.onClickRow(rowIndex) }
                     }
                 }
@@ -141,7 +147,9 @@ struct TableCustom: View {
         .focusable(self.isFocusable)
         .onKeyPressForSelectAll {
             Task {
-                self.selectedRows = Set(0 ..< self.rowsCount)
+                if case .multiple(let binding) = self.selection, self.rowsCount > 0 {
+                    binding.wrappedValue = Set(0 ..< self.rowsCount)
+                }
             }
         }
         .onWinBecomeForeground { window in if (self.windowID != nil && window.ID == self.windowID) { self.appIsFocused = true } }
@@ -160,24 +168,29 @@ struct TableCustom: View {
         .opacity(0.2)
     }
 
-    public func onClickRow(_ rowIndex: Int) {
-        switch (self.selectionType) {
-            case .single:
-                self.selectedRows.removeAll()
-                self.selectedRows.insert(rowIndex)
-            case .multiple:
-                if      (NSEvent.isPressedCommandButton) { self.selectedRows.toggle(rowIndex) }
-                else if (NSEvent.isPressedShiftButton) {
-                    let lastSelectedRow = self.selectedRows.isEmpty ? 0 : self.lastSelectedRow
-                    if (lastSelectedRow >= rowIndex) { self.selectedRows.formUnion(rowIndex ... lastSelectedRow) }
-                    else                             { self.selectedRows.formUnion(lastSelectedRow ... rowIndex) }
+    public func onClickRow(_ rowIndex: UInt) {
+        switch (self.selection) {
+
+            case .multiple(let binding):
+                if (NSEvent.isPressedCommandButton) {
+                    binding.wrappedValue.toggle(rowIndex)
+                } else if (NSEvent.isPressedShiftButton) {
+                    if let lastSelected, lastSelected < self.rowsCount {
+                        if (lastSelected >= rowIndex)
+                             { binding.wrappedValue.formUnion(rowIndex ... lastSelected) }
+                        else { binding.wrappedValue.formUnion(lastSelected ... rowIndex) }
+                    }   else { binding.wrappedValue.formUnion(0 ... rowIndex) }
                 } else {
-                    self.selectedRows.removeAll()
-                    self.selectedRows.insert(rowIndex)
+                    binding.wrappedValue = [rowIndex]
                 }
-                self.lastSelectedRow = rowIndex
-            default:
-                break
+                self.lastSelected = rowIndex
+
+            case .single(let binding):
+                if (NSEvent.isPressedCommandButton)
+                     { binding.wrappedValue = binding.wrappedValue == rowIndex ? nil : rowIndex }
+                else { binding.wrappedValue = rowIndex }
+
+            case .none: break
         }
     }
 
@@ -191,12 +204,12 @@ struct TableCustom: View {
 
 struct TableCustom_Previews1: PreviewProvider {
     struct ViewWithState: View {
-        @State private var selected: Set<Int> = [4]
+        @State private var selected: Set<UInt> = [4]
         var body: some View {
             VStack(spacing: 0) {
                 Previewer(axis: .horizontal, padding: 20) {
                     TableCustom(
-                        selected: self.$selected,
+                        selection: .multiple(self.$selected),
                         isVisibleHeader: true,
                         isFocusable: true,
                         head: {
@@ -234,12 +247,12 @@ struct TableCustom_Previews1: PreviewProvider {
 
 struct TableCustom_Previews2: PreviewProvider {
     struct ViewWithState: View {
-        @State private var selected: Set<Int> = [4]
+        @State private var selected: Set<UInt> = [4]
         var body: some View {
             VStack(spacing: 0) {
                 Previewer(axis: .horizontal, padding: 20) {
                     TableCustom(
-                        selected: self.$selected,
+                        selection: .multiple(self.$selected),
                         isVisibleHeader: true,
                         isFocusable: true,
                         head: {

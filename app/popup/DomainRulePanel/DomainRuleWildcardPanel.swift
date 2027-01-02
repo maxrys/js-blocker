@@ -258,77 +258,65 @@ struct DomainRuleWildcardPanel_Checkbox: View {
 
 struct DomainRuleWildcardPanel_Previews: PreviewProvider {
 
-    struct ViewWithState: View {
-
-        @ObservedObject static private var match = ValueState<UInt>(0, onChangeBefore: { value in
-            switch value {
-                case 0:
-                    PopupState.shared.match = nil
-                    PopupState.shared.domain = nil
-                    PopupState.shared.ruleExact = ""
-                    PopupState.shared.rulesWildcard = []
-                case 1:
-                    PopupState.shared.match = .noOne
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                case 2:
-                    PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                case 3:
-                    PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                case 4:
-                    PopupState.shared.match = .noOne
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
-                    PopupState.shared.rulesWildcardSelected = []
-                    PopupState.shared.rulesWildcardDisabled = [2, 3]
-                case 5:
-                    PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
-                    PopupState.shared.rulesWildcardSelected = []
-                    PopupState.shared.rulesWildcardDisabled = []
-                case 6:
-                    PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
-                    PopupState.shared.rulesWildcardSelected = [0, 2]
-                    PopupState.shared.rulesWildcardDisabled = []
-                default: break
-            }
-        })
-
-        var body: some View {
-            VStack(spacing: 0) {
-                DomainRuleWildcardPanel()
-                    .background(Color.popup.ruleExactBackground)
-                Spacer().frame(minWidth: 0)
-                PreviewMode(
-                    title: "match",
-                    state: Self.match,
-                    modes: [
-                        "nil", "noOne", "exact", "wildcard", "N+", "E+", "W+"
-                    ]
-                )
-            }.frame(
-                width: Popup.FRAME_WIDTH,
-                height: 400
-            )
-        }
-
-    }
-
     static var previews: some View {
-        ViewWithState()
+        VStack(spacing: 0) {
+            DomainRuleWildcardPanel()
+                .background(Color.popup.ruleExactBackground)
+            Spacer().frame(minWidth: 0)
+            PreviewMode(
+                title: "match",
+                modes: ["nil", "noOne", "exact", "wildcard", "N+", "E+", "W+"]
+            ) { index in
+                switch index {
+                    case 0:
+                        PopupState.shared.match = nil
+                        PopupState.shared.domain = nil
+                        PopupState.shared.ruleExact = ""
+                        PopupState.shared.rulesWildcard = []
+                    case 1:
+                        PopupState.shared.match = .noOne
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                    case 2:
+                        PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                    case 3:
+                        PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                    case 4:
+                        PopupState.shared.match = .noOne
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
+                        PopupState.shared.rulesWildcardSelected = []
+                        PopupState.shared.rulesWildcardDisabled = [2, 3]
+                    case 5:
+                        PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
+                        PopupState.shared.rulesWildcardSelected = []
+                        PopupState.shared.rulesWildcardDisabled = []
+                    case 6:
+                        PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
+                        PopupState.shared.rulesWildcardSelected = [0, 2]
+                        PopupState.shared.rulesWildcardDisabled = []
+                    default: break
+                }
+
+            }
+        }.frame(
+            width: Popup.FRAME_WIDTH,
+            height: 400
+        )
     }
 
 }

@@ -23,7 +23,7 @@ extension NSWindow {
         return nil
     }
 
-    static func makeNewOrShowExisting<Content: View>(
+    @discardableResult static func makeNewOrShowExisting<Content: View>(
         ID: String,
         title: String,
         styleMask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable],

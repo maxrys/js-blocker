@@ -117,11 +117,10 @@ struct ScriptsPanel: View {
                 })
 
                 TableCustom(
-                    selected: .constant([]),
+                    selection: .none,
                     isVisibleHeader: false,
                     isFocusable: false,
                     isScrollable: false,
-                    selectionType: .none,
                     head: {
                         TableCustom_HeadCell(
                             size: .flexible(),
@@ -246,42 +245,31 @@ struct ScriptsPanel: View {
 
 struct ScriptsPanel_Previews: PreviewProvider {
 
-    struct ViewWithState: View {
-
-        @ObservedObject static private var match = ValueState<UInt>(0, onChangeBefore: { value in
-            PopupState.shared.match = .noOneScript
-            PopupState.shared.domain = DEMO_TOPDOMAIN
-            PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-            PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-            PopupState.shared.scriptsIsOn = ScriptsPanel_PreviewContentGenerator.scriptsIsOn
-            if      (value == 0) { PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts(count: 0) }
-            else if (value == 1) { PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts0Plus() }
-            else                 { PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts(count: Int(value) - 1) }
-        })
-
-        var body: some View {
-            VStack(spacing: 0) {
-                ScriptsPanel()
-                PreviewMode(
-                    title: "count",
-                    state: Self.match,
-                    modes: ["0", "0+", "1", "2", "3", "4", "5", "6", "7", "8"]
-                )
-            }
-            .frame(
-                width: ScriptsPanel.FRAME_WIDTH,
-                height: 600
-            )
-            .background(
-                Color.popup.ruleExactBackground
-                    .opacity(0.9)
-            )
-        }
-
-    }
-
     static var previews: some View {
-        ViewWithState()
+        VStack(spacing: 0) {
+            ScriptsPanel()
+            PreviewMode(
+                title: "count",
+                modes: ["0", "0+", "1", "2", "3", "4", "5", "6", "7", "8"]
+            ) { index in
+                PopupState.shared.match = .noOneScript
+                PopupState.shared.domain = DEMO_TOPDOMAIN
+                PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                PopupState.shared.scriptsIsOn = ScriptsPanel_PreviewContentGenerator.scriptsIsOn
+                if      (index == 0) { PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts(count: 0) }
+                else if (index == 1) { PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts0Plus() }
+                else                 { PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts(count: Int(index) - 1) }
+            }
+        }
+        .frame(
+            width: ScriptsPanel.FRAME_WIDTH,
+            height: 600
+        )
+        .background(
+            Color.popup.ruleExactBackground
+                .opacity(0.9)
+        )
     }
 
 }

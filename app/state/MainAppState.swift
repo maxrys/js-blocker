@@ -9,9 +9,8 @@ import SafariServices
 
 @MainActor final class MainAppState: ObservableObject {
 
-    static let TIMER_DELAY: Double = 5.0
-
-    static public private(set) var shared = MainAppState()
+    static public let TIMER_DELAY: Double = 5.0
+    static public let shared = MainAppState()
 
     public func getBinding<T>(_ propertyName: WritableKeyPath<MainAppState, T>) -> Binding<T> {
         var instance = self; return Binding(
@@ -22,7 +21,7 @@ import SafariServices
 
     @Published var items: ADFetchCollection = []
     @Published var itemsVersion: Int64? = nil
-    @Published var selectedRows: Set<Int> = []
+    @Published var selectedRows: Set<UInt> = []
     @Published var filterByName: String = "" {
         didSet { self.itemsReload() }
     }
@@ -41,7 +40,7 @@ import SafariServices
         }
     }
 
-    private /* singleton */ init() {
+    private init() { /* singleton */
         self.itemsInit()
         self.timer = Timer.Custom(
             repeats: .infinity,
@@ -60,16 +59,16 @@ import SafariServices
         self.items = AllowedDomains.selectAll(self.filterByName.isEmpty ? nil : self.filterByName)
         self.itemsVersion = newItemsVersion ?? EntityVersions.versionGet(AllowedDomains.stringName)
         if (!oldSelectedNames.isEmpty) {
-            self.selectedRows = self.items.enumerated().reduce(into: Set<Int>(), { result, newPair in
+            self.selectedRows = self.items.enumerated().reduce(into: Set<UInt>(), { result, newPair in
                 if (oldSelectedNames.contains(newPair.element.name)) {
-                    result.insert(newPair.offset)
+                    result.insert(UInt(newPair.offset))
                 }
             })
         }
     }
 
     private func onTimerTick(timer: Timer.Custom) {
-        _ = AllowedDomains.sanitize()
+        AllowedDomains.sanitize()
         let newItemsVersion = EntityVersions.versionGet(AllowedDomains.stringName)
         if (self.itemsVersion != newItemsVersion) {
             self.itemsReload(newItemsVersion)

@@ -538,6 +538,16 @@
 			path = InstallGuide;
 			sourceTree = "<group>";
 		};
+		5007CD9730E8F71C00E9D37D /* MainScene */ = {
+			isa = PBXGroup;
+			children = (
+				50CEA0462F47A122001006CF /* MainScene.swift */,
+				50CEA04D2F47A42D001006CF /* MainSceneColor.swift */,
+				50B025162C47E403002F1AD7 /* Assets.xcassets */,
+			);
+			path = MainScene;
+			sourceTree = "<group>";
+		};
 		500D2C502D058B7800551390 /* types */ = {
 			isa = PBXGroup;
 			children = (
@@ -723,11 +733,9 @@
 			children = (
 				50B025052C47E401002F1AD7 /* App.swift */,
 				5026C59630D034100067594D /* About */,
-				50CEA0462F47A122001006CF /* MainScene.swift */,
-				50CEA04D2F47A42D001006CF /* MainSceneColor.swift */,
+				5007CD9730E8F71C00E9D37D /* MainScene */,
 				5007CD9330E8F65800E9D37D /* InstallGuide */,
 				50CEA0682F485E9E001006CF /* Features.swift */,
-				50B025162C47E403002F1AD7 /* Assets.xcassets */,
 				50875E332C71F6FD00756D64 /* InfoPlist.xcstrings */,
 				50B025192C47E403002F1AD7 /* app.entitlements */,
 				50439DBF2F44C74800270BE5 /* Info.plist */,

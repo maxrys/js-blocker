@@ -21,7 +21,7 @@
             if let scriptsByFrames = PopupState.shared.scriptsIsOn[Self.DOMAIN_NAME] {
                 for (frameDomain, scripts) in scriptsByFrames {
                     for script in scripts {
-                        _ = AllowedScripts.insert(
+                        AllowedScripts.insert(
                             domain: domain,
                             frameDomain: frameDomain,
                             url: script

@@ -9,7 +9,7 @@ import SwiftUI
 
 class ViewController: SFSafariExtensionViewController {
 
-    static let shared = ViewController()
+    static public let shared = ViewController()
 
     override func viewWillAppear() {
         super.viewWillAppear()

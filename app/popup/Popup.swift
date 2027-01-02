@@ -158,134 +158,121 @@ struct Popup: View {
 
 struct Popup_Previews: PreviewProvider {
 
-    struct ViewWithState: View {
-
-        @ObservedObject static private var match = ValueState<UInt>(0, onChangeBefore: { value in
-            switch value {
-                case 0:
-                    PopupState.shared.match = nil
-                    PopupState.shared.domain = nil
-                    PopupState.shared.ruleExact = ""
-                    PopupState.shared.rulesWildcard = []
-                    MessageBox.delete(address: Popup.messageBoxAddress,
-                        Popup.messageIDForCurrentOperation
-                    )
-                case 1:
-                    PopupState.shared.match = .noOne
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Exact rule for the following domain was removed:", comment: ""),
-                        description: "example.com"
-                    ))
-                case 2:
-                    PopupState.shared.match = .noOneScript
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                    PopupState.shared.scriptsIsOn = ScriptsPanel_PreviewContentGenerator.scriptsIsOn
-                    PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts(count: 10)
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Exact rule for the following domain was removed:", comment: ""),
-                        description: "example.com"
-                    ))
-                case 3:
-                    PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Exact rule for the following domain was added:", comment: ""),
-                        description: "example.com"
-                    ))
-                case 4:
-                    PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Wildcard rules for the following domains were added:", comment: ""),
-                        description: ["*.example.com"].joined(separator: "\n")
-                    ))
-                case 5:
-                    PopupState.shared.match = .noOne
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
-                    PopupState.shared.rulesWildcardSelected = []
-                    PopupState.shared.rulesWildcardDisabled = [2, 3]
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Wildcard rule for the following domain was removed:", comment: ""),
-                        description: "example.com"
-                    ))
-                case 6:
-                    PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
-                    PopupState.shared.rulesWildcardSelected = []
-                    PopupState.shared.rulesWildcardDisabled = []
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Exact rule for the following domain was added:", comment: ""),
-                        description: "sub3.sub2.sub1.example.com"
-                    ))
-                case 7:
-                    PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
-                    PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
-                    PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
-                    PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
-                    PopupState.shared.rulesWildcardSelected = [0, 2]
-                    PopupState.shared.rulesWildcardDisabled = []
-                    MessageBox.insert(address: Popup.messageBoxAddress, .init(
-                        ID: Popup.messageIDForCurrentOperation,
-                        type: .ok,
-                        lifetime: .infinity,
-                        title: NSLocalizedString("Wildcard rules for the following domains were added:", comment: ""),
-                        description: ["*.sub3.sub2.sub1.example.com", "*.sub1.example.com"].joined(separator: "\n")
-                    ))
-                default: break
-            }
-        })
-
-        var body: some View {
-            VStack(spacing: 0) {
-                Popup()
-                Spacer().frame(minHeight: 0)
-                PreviewMode(
-                    title: "match",
-                    state: Self.match,
-                    modes: [
-                        "nil", "noOne", "noOneScript", "exact", "wildcard", "N*", "E*", "W*"
-                    ]
-                )
-            }.frame(
-                height: 720
-            )
-        }
-
-    }
-
     static var previews: some View {
-        ViewWithState()
+        VStack(spacing: 0) {
+            Popup()
+            Spacer().frame(minHeight: 0)
+            PreviewMode(
+                title: "match",
+                modes: ["nil", "noOne", "noOneScript", "exact", "wildcard", "N*", "E*", "W*"]
+            ) { index in
+                switch index {
+                    case 0:
+                        PopupState.shared.match = nil
+                        PopupState.shared.domain = nil
+                        PopupState.shared.ruleExact = ""
+                        PopupState.shared.rulesWildcard = []
+                        MessageBox.delete(address: Popup.messageBoxAddress,
+                            Popup.messageIDForCurrentOperation
+                        )
+                    case 1:
+                        PopupState.shared.match = .noOne
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Exact rule for the following domain was removed:", comment: ""),
+                            description: "example.com"
+                        ))
+                    case 2:
+                        PopupState.shared.match = .noOneScript
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                        PopupState.shared.scriptsIsOn = ScriptsPanel_PreviewContentGenerator.scriptsIsOn
+                        PopupState.shared.scripts = ScriptsPanel_PreviewContentGenerator.generateScripts(count: 10)
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Exact rule for the following domain was removed:", comment: ""),
+                            description: "example.com"
+                        ))
+                    case 3:
+                        PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Exact rule for the following domain was added:", comment: ""),
+                            description: "example.com"
+                        ))
+                    case 4:
+                        PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__TOPDOMAIN
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Wildcard rules for the following domains were added:", comment: ""),
+                            description: ["*.example.com"].joined(separator: "\n")
+                        ))
+                    case 5:
+                        PopupState.shared.match = .noOne
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
+                        PopupState.shared.rulesWildcardSelected = []
+                        PopupState.shared.rulesWildcardDisabled = [2, 3]
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Wildcard rule for the following domain was removed:", comment: ""),
+                            description: "example.com"
+                        ))
+                    case 6:
+                        PopupState.shared.match = .exact(item: DEMO_ITEM__EXACT__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
+                        PopupState.shared.rulesWildcardSelected = []
+                        PopupState.shared.rulesWildcardDisabled = []
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Exact rule for the following domain was added:", comment: ""),
+                            description: "sub3.sub2.sub1.example.com"
+                        ))
+                    case 7:
+                        PopupState.shared.match = .wildcard(item: DEMO_ITEM__WILDCARD__EXPIRE_NO_LIMIT)
+                        PopupState.shared.domain = DEMO_RULE__TOPDOMAIN
+                        PopupState.shared.ruleExact = DEMO_RULE__SUBDOMAIN
+                        PopupState.shared.rulesWildcard = DEMO_RULES__SUBDOMAIN
+                        PopupState.shared.rulesWildcardSelected = [0, 2]
+                        PopupState.shared.rulesWildcardDisabled = []
+                        MessageBox.insert(address: Popup.messageBoxAddress, .init(
+                            ID: Popup.messageIDForCurrentOperation,
+                            type: .ok,
+                            lifetime: .infinity,
+                            title: NSLocalizedString("Wildcard rules for the following domains were added:", comment: ""),
+                            description: ["*.sub3.sub2.sub1.example.com", "*.sub1.example.com"].joined(separator: "\n")
+                        ))
+                    default: break
+                }
+            }
+        }.frame(
+            height: 720
+        )
     }
 
 }

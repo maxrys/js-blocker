@@ -66,10 +66,9 @@ struct MainScene: View {
                 VStack(spacing: 7) {
 
                     TableCustom(
-                        selected: self.mainAppState.getBinding(\.selectedRows),
+                        selection: .multiple(self.mainAppState.getBinding(\.selectedRows)),
                         isVisibleHeader: true,
                         isFocusable: true,
-                        selectionType: .multiple,
                         head: {
                             TableCustom_HeadCell(
                                 size: .flexible(),
@@ -182,11 +181,10 @@ struct MainScene: View {
 
     @ViewBuilder private func MatchTypeLegendView() -> some View {
         TableCustom(
-            selected: .constant([]),
+            selection: .none,
             isVisibleHeader: false,
             isFocusable: false,
             isScrollable: false,
-            selectionType: .none,
             head: {
                 TableCustom_HeadCell(
                     size: .fixed(80),
