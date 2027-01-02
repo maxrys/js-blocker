@@ -194,7 +194,7 @@ struct ScriptsPanel: View {
 /* ########################## PREVIEW ########################## */
 /* ############################################################# */
 
-enum ScriptsPanel_PreviewContentGenerator {
+@MainActor enum ScriptsPanel_PreviewContentGenerator {
 
     static let frames = [
         DEMO_TOPDOMAIN,

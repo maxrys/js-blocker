@@ -3,7 +3,7 @@
 /* ### Copyright © 2024—2027 Maxim Rysevets. All rights reserved. ### */
 /* ################################################################## */
 
-enum ScriptsCart {
+@MainActor enum ScriptsCart {
 
     static let DOMAIN_NAME = "-->scripts_cart_domain<--"
 

@@ -7,7 +7,7 @@ import os
 import AppKit
 import CoreData
 
-public class Migrations {
+@MainActor public class Migrations {
 
     static func migration_001() -> Bool {
         if case .failure = Migration_001.selectIsCompleted() {

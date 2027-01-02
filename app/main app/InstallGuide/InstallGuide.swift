@@ -103,15 +103,13 @@ struct InstallGuide: View {
     }
 
     private func onAppearView() {
-        SFSafariExtensionManager.getStateOfSafariExtension(withIdentifier: EXTENSION_POPUP_NAME, completionHandler: { (state, error) in
+        GetSafariExtensionState(EXTENSION_POPUP_NAME) { state, error in
             guard let state = state, error == nil else {
                 Logger.customLog("viewWillAppear(): Popup state error = \(error!)")
                 return
             }
-            Task {
-                self.isEnabledExtensionPopup = state.isEnabled
-            }
-        })
+            self.isEnabledExtensionPopup = state.isEnabled
+        }
     }
 
     private func onClick_OpenSafariPreferencesForExtension() {

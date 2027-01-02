@@ -18,11 +18,7 @@ public class AllowedScripts: NSManagedObject {
     @NSManaged var url: String
     @NSManaged var createdAt: Int64
 
-    convenience init() {
-        self.init(context: Storage.context)
-    }
-
-    static func selectAll() -> ASFetchCollection {
+    @MainActor static func selectAll() -> ASFetchCollection {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = Int.max
@@ -39,7 +35,7 @@ public class AllowedScripts: NSManagedObject {
         }
     }
 
-    static func selectByDomain(domain: DomainName, frameDomain: DomainName? = nil) -> ASFetchCollection {
+    @MainActor static func selectByDomain(domain: DomainName, frameDomain: DomainName? = nil) -> ASFetchCollection {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = Int.max
@@ -59,8 +55,8 @@ public class AllowedScripts: NSManagedObject {
         }
     }
 
-    static func insert(domain: DomainName, frameDomain: DomainName, url: String, createdAt: Int64? = nil) -> ExecuteResult {
-        let newObject = SELF()
+    @MainActor static func insert(domain: DomainName, frameDomain: DomainName, url: String, createdAt: Int64? = nil) -> ExecuteResult {
+        let newObject = SELF(context: Storage.context)
             newObject.domain      = domain
             newObject.frameDomain = frameDomain
             newObject.url         = url
@@ -76,7 +72,7 @@ public class AllowedScripts: NSManagedObject {
         }
     }
 
-    static func delete(domain: DomainName, frameDomain: DomainName? = nil, url: String? = nil) -> ExecuteResult {
+    @MainActor static func delete(domain: DomainName, frameDomain: DomainName? = nil, url: String? = nil) -> ExecuteResult {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             request.predicate = {
@@ -107,7 +103,7 @@ public class AllowedScripts: NSManagedObject {
         }
     }
 
-    static func dump() {
+    @MainActor static func dump() {
         #if DEBUG
             let items = SELF.selectAll()
             if (!items.isEmpty) {

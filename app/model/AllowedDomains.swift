@@ -19,15 +19,11 @@ public class AllowedDomains: NSManagedObject {
     @NSManaged var expiresAt: Int64
     @NSManaged var createdAt: Int64
 
-    convenience init() {
-        self.init(context: Storage.context)
-    }
-
-    static func hasDomain(name: DomainName) -> Bool {
+    @MainActor static func hasDomain(name: DomainName) -> Bool {
         SELF.select(name) != nil
     }
 
-    static func matchType(name: DomainName) -> MatchType {
+    @MainActor static func matchType(name: DomainName) -> MatchType {
         if let item = SELF.select(name) {
             if (item.type == MATCH_TYPE_STRING_EXACT          ) { return .exact         (item: item) }
             if (item.type == MATCH_TYPE_STRING_EXACT_SCRIPT   ) { return .exactScript   (item: item, scripts: AllowedScripts.selectByDomain(domain: item.name)) }
@@ -45,7 +41,7 @@ public class AllowedDomains: NSManagedObject {
         return .noOne
     }
 
-    static func selectDomainAndTopDomains(_ name: DomainName, ascending: Bool = false, types: [String]) -> ADFetchCollection {
+    @MainActor static func selectDomainAndTopDomains(_ name: DomainName, ascending: Bool = false, types: [String]) -> ADFetchCollection {
         do {
             let names = [name] + name.topDomains(isDeleteTLD: true)
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
@@ -68,7 +64,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func selectCount() -> Int {
+    @MainActor static func selectCount() -> Int {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             return try Storage.context.count(for: request)
@@ -78,7 +74,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func select(_ name: DomainName) -> ADFetchItem? {
+    @MainActor static func select(_ name: DomainName) -> ADFetchItem? {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = 1
@@ -94,7 +90,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func selectAll(
+    @MainActor static func selectAll(
         _ filterByName: String? = nil,
         skipExpired: Bool = true,
         orderBy: String = #keyPath(SELF.nameDecoded),
@@ -124,8 +120,8 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func insert(name: DomainName, type: String = MATCH_TYPE_STRING_EXACT, expiresAt: Int64 = 0, createdAt: Int64? = nil, isVersioningDisabled: Bool = false) -> ExecuteResult {
-        let newObject = SELF()
+    @MainActor static func insert(name: DomainName, type: String = MATCH_TYPE_STRING_EXACT, expiresAt: Int64 = 0, createdAt: Int64? = nil, isVersioningDisabled: Bool = false) -> ExecuteResult {
+        let newObject = SELF(context: Storage.context)
             newObject.name        = name
             newObject.nameDecoded = name.decodePunycode()
             newObject.type        = type
@@ -144,7 +140,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func delete(_ names: [DomainName]) -> ExecuteResult {
+    @MainActor static func delete(_ names: [DomainName]) -> ExecuteResult {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             request.predicate = NSPredicate(format: "name IN %@", names)
@@ -169,7 +165,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func sanitize() -> ExecuteResult {
+    @MainActor static func sanitize() -> ExecuteResult {
         do {
             let selectRequest = NSFetchRequest<SELF>(entityName: SELF.stringName)
             selectRequest.predicate = NSPredicate(format: "(expiresAt <> 0) AND (expiresAt < %@)", NSNumber(value: Date.timestamp.int64))
@@ -203,7 +199,7 @@ public class AllowedDomains: NSManagedObject {
         }
     }
 
-    static func dump() {
+    @MainActor static func dump() {
         #if DEBUG
             let items = SELF.selectAll(skipExpired: false)
             if (!items.isEmpty) {

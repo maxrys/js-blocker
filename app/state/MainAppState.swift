@@ -7,7 +7,7 @@ import os
 import SwiftUI
 import SafariServices
 
-final class MainAppState: ObservableObject {
+@MainActor final class MainAppState: ObservableObject {
 
     static let TIMER_DELAY: Double = 5.0
 

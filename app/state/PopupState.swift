@@ -7,7 +7,7 @@ import os
 import SwiftUI
 import SafariServices
 
-final class PopupState: ObservableObject {
+@MainActor final class PopupState: ObservableObject {
 
     static let TIMER_DELAY: Double = 1.0
 

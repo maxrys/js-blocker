@@ -55,11 +55,7 @@ public class EntityVersions: NSManagedObject {
     @NSManaged var name: String
     @NSManaged var version: Int64
 
-    convenience init() {
-        self.init(context: Storage.context)
-    }
-
-    static func selectAll(
+    @MainActor static func selectAll(
         orderBy: String = #keyPath(SELF.name),
         ascending: Bool = true
     ) -> [SELF] {
@@ -74,7 +70,7 @@ public class EntityVersions: NSManagedObject {
         }
     }
 
-    static func versionGet(_ name: String) -> Int64? {
+    @MainActor static func versionGet(_ name: String) -> Int64? {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = 1
@@ -87,7 +83,7 @@ public class EntityVersions: NSManagedObject {
         }
     }
 
-    static func versionIncrement(_ name: String) ->Int64? {
+    @MainActor static func versionIncrement(_ name: String) ->Int64? {
         do {
             var version: Int64 = 0
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
@@ -98,7 +94,7 @@ public class EntityVersions: NSManagedObject {
                 try Storage.context.save()
                 version = entity.version
             } else {
-                let newObject = SELF()
+                let newObject = SELF(context: Storage.context)
                     newObject.name = name
                     newObject.version = 0
                 try Storage.context.save()
@@ -115,7 +111,7 @@ public class EntityVersions: NSManagedObject {
         }
     }
 
-    static func dump() {
+    @MainActor static func dump() {
         #if DEBUG
             let items = SELF.selectAll()
             if (!items.isEmpty) {

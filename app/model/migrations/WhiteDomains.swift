@@ -19,11 +19,7 @@ public class WhiteDomains: NSManagedObject {
     @NSManaged var expiresAt: Int64
     @NSManaged var createdAt: Int64
 
-    convenience init() {
-        self.init(context: Storage.context)
-    }
-
-    static func selectCount() -> Int {
+    @MainActor static func selectCount() -> Int {
         do {
             let request = NSFetchRequest<NSFetchRequestResult>(entityName: SELF.stringName)
             return try Storage.context.count(for: request)
@@ -33,7 +29,7 @@ public class WhiteDomains: NSManagedObject {
         }
     }
 
-    static func selectAll() -> [SELF] {
+    @MainActor static func selectAll() -> [SELF] {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = Int.max

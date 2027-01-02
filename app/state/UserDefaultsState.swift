@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-final class UserDefaultsState: ObservableObject {
+@MainActor final class UserDefaultsState: ObservableObject {
 
     static public private(set) var shared = UserDefaultsState()
 

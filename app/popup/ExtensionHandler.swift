@@ -4,7 +4,7 @@
 /* ################################################################## */
 
 import os
-import SafariServices
+@preconcurrency import SafariServices
 
 class ExtensionHandler: SFSafariExtensionHandler {
 
@@ -15,8 +15,8 @@ class ExtensionHandler: SFSafariExtensionHandler {
 
     override init() {
         super.init()
-        if (Migrations.migration_001()) {
-            Task { @MainActor in
+        Task { @MainActor in
+            if (Migrations.migration_001()) {
                 PopupState.shared.onChangeMatch()
             }
         }
@@ -30,29 +30,26 @@ class ExtensionHandler: SFSafariExtensionHandler {
     }
 
     override func messageReceived(withName message: String, from page: SFSafariPage, userInfo: [String : Any]?) {
+        let frameDomain = userInfo?["domain"] as? DomainName
+        let scripts = userInfo?["scripts"] as? String
         page.getPropertiesWithCompletionHandler({ properties in
             if let currentDomain = properties?.url?.host {
-                if let frameDomain = userInfo?["domain"] as? DomainName {
-                    if let userInfo = userInfo {
-                        if let logData = try? JSONSerialization.data(withJSONObject: userInfo) {
-                            if let logString = String(data: logData, encoding: .utf8) {
-                                Logger.customLog("\(message) from \(currentDomain)|\(frameDomain): \(logString)")
-                            }
-                        }
-                    }
+                if let frameDomain {
                     switch message {
                         case "js:getMatch.request":
-                            page.dispatchMessageToScript(
-                                withName: "js:getMatch.response",
-                                userInfo: [
-                                    "match": AllowedDomains.matchType(
-                                        name: currentDomain
-                                    ).strictJSON
-                                ]
-                            )
+                            Task { @MainActor in
+                                page.dispatchMessageToScript(
+                                    withName: "js:getMatch.response",
+                                    userInfo: [
+                                        "match": AllowedDomains.matchType(
+                                            name: currentDomain
+                                        ).strictJSON
+                                    ]
+                                )
+                            }
                         case "js:setScripts.request",
                              "js:getScripts.response":
-                            if let scripts = userInfo?["scripts"] as? String {
+                            if let scripts {
                                 Task { @MainActor in
                                     ScriptsManager.set(
                                         for: currentDomain,
@@ -72,6 +69,7 @@ class ExtensionHandler: SFSafariExtensionHandler {
     }
 
     override func validateToolbarItem(in window: SFSafariWindow, validationHandler: @escaping ((Bool, String) -> Void)) {
+        nonisolated(unsafe) let handler = validationHandler
         window.getToolbarItem(completionHandler: { toolbarItem in
             window.getActiveTab(completionHandler: { tab in
                 tab?.getActivePage(completionHandler: { page in
@@ -79,7 +77,7 @@ class ExtensionHandler: SFSafariExtensionHandler {
 
                         let domain = properties?.url?.host
 
-                        validationHandler(
+                        handler(
                             domain != nil, ""
                         )
 

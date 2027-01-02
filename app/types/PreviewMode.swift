@@ -93,7 +93,7 @@ struct PreviewMode_Previews: PreviewProvider {
         static let DEMO_VALUE_Z_1 = "w"
         static let DEMO_VALUE_Z_2 = "e"
 
-        final class DemoState: ObservableObject {
+        @MainActor final class DemoState: ObservableObject {
             static public private(set) var shared = DemoState()
             @Published var x: String = DEMO_VALUE_X_0
             @Published var y: String = DEMO_VALUE_Y_0

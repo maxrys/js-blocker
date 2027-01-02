@@ -12,7 +12,7 @@ enum ExecuteResult {
     case failure
 }
 
-public class Storage {
+@MainActor public class Storage {
 
     typealias SELF = Storage
 

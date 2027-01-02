@@ -15,11 +15,7 @@ public class Migration_001: NSManagedObject {
 
     @NSManaged var isCompleted: Bool
 
-    convenience init() {
-        self.init(context: Storage.context)
-    }
-
-    static func selectIsCompleted() -> ExecuteResult {
+    @MainActor static func selectIsCompleted() -> ExecuteResult {
         do {
             let request = NSFetchRequest<SELF>(entityName: SELF.stringName)
             request.fetchLimit = 1
@@ -33,8 +29,8 @@ public class Migration_001: NSManagedObject {
         }
     }
 
-    static func insertIsCompleted() -> ExecuteResult {
-        let newObject = SELF()
+    @MainActor static func insertIsCompleted() -> ExecuteResult {
+        let newObject = SELF(context: Storage.context)
             newObject.isCompleted = true
         do {
             try Storage.context.save()

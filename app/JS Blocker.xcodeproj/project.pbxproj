@@ -13,6 +13,9 @@
 		500727632F8A3E3D0058A547 /* FieldSearchCustomColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500727612F8A3E3D0058A547 /* FieldSearchCustomColors.swift */; };
 		500727652F8A3EB40058A547 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 500727642F8A3EB40058A547 /* Assets.xcassets */; };
 		500727662F8A3EB40058A547 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 500727642F8A3EB40058A547 /* Assets.xcassets */; };
+		5007CD8F30E8EF9B00E9D37D /* SafariStateBridge.m in Resources */ = {isa = PBXBuildFile; fileRef = 5007CD8E30E8EF4500E9D37D /* SafariStateBridge.m */; };
+		5007CD9530E8F66400E9D37D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5007CD9430E8F66400E9D37D /* Assets.xcassets */; };
+		5007CD9630E8F69B00E9D37D /* SafariStateBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 5007CD8E30E8EF4500E9D37D /* SafariStateBridge.m */; };
 		500895342DD73EDF00414588 /* Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500895332DD73EDF00414588 /* Date.swift */; };
 		500895352DD73EDF00414588 /* Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500895332DD73EDF00414588 /* Date.swift */; };
 		500895362DD73EDF00414588 /* Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500895332DD73EDF00414588 /* Date.swift */; };
@@ -349,6 +352,9 @@
 		5007275E2F8A3B700058A547 /* FieldSearchCustom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldSearchCustom.swift; sourceTree = "<group>"; };
 		500727612F8A3E3D0058A547 /* FieldSearchCustomColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldSearchCustomColors.swift; sourceTree = "<group>"; };
 		500727642F8A3EB40058A547 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5007CD8D30E8EF2400E9D37D /* SafariStateBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SafariStateBridge.h; sourceTree = "<group>"; };
+		5007CD8E30E8EF4500E9D37D /* SafariStateBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SafariStateBridge.m; sourceTree = "<group>"; };
+		5007CD9430E8F66400E9D37D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		500895332DD73EDF00414588 /* Date.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Date.swift; sourceTree = "<group>"; };
 		500D2C552D058C8000551390 /* NSRegularExpression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSRegularExpression.swift; sourceTree = "<group>"; };
 		500D2D1B2D05929D00551390 /* JS Blocker Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "JS Blocker Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -518,6 +524,18 @@
 				500727642F8A3EB40058A547 /* Assets.xcassets */,
 			);
 			path = FieldSearchCustom;
+			sourceTree = "<group>";
+		};
+		5007CD9330E8F65800E9D37D /* InstallGuide */ = {
+			isa = PBXGroup;
+			children = (
+				50CEA06A2F48625A001006CF /* InstallGuide.swift */,
+				50CE9F9F2F45C39D001006CF /* InstallGuideColors.swift */,
+				5007CD8D30E8EF2400E9D37D /* SafariStateBridge.h */,
+				5007CD8E30E8EF4500E9D37D /* SafariStateBridge.m */,
+				5007CD9430E8F66400E9D37D /* Assets.xcassets */,
+			);
+			path = InstallGuide;
 			sourceTree = "<group>";
 		};
 		500D2C502D058B7800551390 /* types */ = {
@@ -707,8 +725,7 @@
 				5026C59630D034100067594D /* About */,
 				50CEA0462F47A122001006CF /* MainScene.swift */,
 				50CEA04D2F47A42D001006CF /* MainSceneColor.swift */,
-				50CEA06A2F48625A001006CF /* InstallGuide.swift */,
-				50CE9F9F2F45C39D001006CF /* InstallGuideColors.swift */,
+				5007CD9330E8F65800E9D37D /* InstallGuide */,
 				50CEA0682F485E9E001006CF /* Features.swift */,
 				50B025162C47E403002F1AD7 /* Assets.xcassets */,
 				50875E332C71F6FD00756D64 /* InfoPlist.xcstrings */,
@@ -1018,6 +1035,7 @@
 				50B025172C47E403002F1AD7 /* Assets.xcassets in Resources */,
 				50875E342C71F6FD00756D64 /* InfoPlist.xcstrings in Resources */,
 				50EF0331305F17CE00557AF2 /* Assets.xcassets in Resources */,
+				5007CD9530E8F66400E9D37D /* Assets.xcassets in Resources */,
 				50EF032D305F17C800557AF2 /* Assets.xcassets in Resources */,
 				5064F9162D0D9AF500F26724 /* Localizable.xcstrings in Resources */,
 				50346894306D228500A6683B /* Assets.xcassets in Resources */,
@@ -1025,6 +1043,7 @@
 				50ECC0263006362400A99E64 /* Assets.xcassets in Resources */,
 				50EF0329305F17B900557AF2 /* Assets.xcassets in Resources */,
 				500727662F8A3EB40058A547 /* Assets.xcassets in Resources */,
+				5007CD8F30E8EF9B00E9D37D /* SafariStateBridge.m in Resources */,
 				50CE9FE62F472E06001006CF /* Assets.xcassets in Resources */,
 				50875E222C71F21C00756D64 /* Assets.xcassets in Resources */,
 				50CE9FA42F45DD19001006CF /* Assets.xcassets in Resources */,
@@ -1175,6 +1194,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5007CD9630E8F69B00E9D37D /* SafariStateBridge.m in Sources */,
 				509528D52F701E8000DB391A /* NSWindow.swift in Sources */,
 				50CEA04E2F47A434001006CF /* MainSceneColor.swift in Sources */,
 				500895342DD73EDF00414588 /* Date.swift in Sources */,
@@ -1383,7 +1403,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "maxrys.js-blocker.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -1398,7 +1418,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "maxrys.js-blocker.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -1431,7 +1451,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -1464,7 +1484,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -1532,6 +1552,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -1591,6 +1612,7 @@
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -1625,7 +1647,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -1660,7 +1682,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -1700,7 +1722,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "maxrys.js-blocker";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_OBJC_BRIDGING_HEADER = "main app/InstallGuide/SafariStateBridge.h";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -1740,7 +1763,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "maxrys.js-blocker";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_OBJC_BRIDGING_HEADER = "main app/InstallGuide/SafariStateBridge.h";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};

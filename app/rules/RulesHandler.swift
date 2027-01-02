@@ -5,7 +5,7 @@
 
 import Foundation
 
-class RulesHandler: NSObject, NSExtensionRequestHandling {
+@MainActor class RulesHandler: NSObject, NSExtensionRequestHandling {
 
     func beginRequest(with context: NSExtensionContext) {
         let items = AllowedDomains.selectAll()

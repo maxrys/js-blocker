@@ -3,7 +3,7 @@
 /* ### Copyright © 2024—2027 Maxim Rysevets. All rights reserved. ### */
 /* ################################################################## */
 
-enum ScriptsManager {
+@MainActor enum ScriptsManager {
 
     static func set(for domain: DomainName, _ frameDomain: DomainName, _ scripts: [URLString]) {
         PopupState.shared.scripts[domain, frameDomain] = Array(Set(scripts))

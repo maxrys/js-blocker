@@ -7,7 +7,7 @@ import SwiftUI
 
 extension Color {
 
-    enum LifetimeColorSet {
+    @MainActor enum LifetimeColorSet {
         static let infoOpener                  = Color("color Lifetime Info Opener")
         static var popupTitle                  = Color("color Lifetime Popup Title")
         static let popupTitleBackground        = Color("color Lifetime Popup Title Background")

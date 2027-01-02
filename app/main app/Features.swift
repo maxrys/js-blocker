@@ -7,7 +7,7 @@ import os
 import AppKit
 import SafariServices
 
-protocol ExportImportItemProtocol {
+protocol ExportImportItemProtocol: Sendable {
     var name: DomainName { get }
     var type: String     { get }
     var expiresAt: Int64 { get }
@@ -79,7 +79,7 @@ struct ExportImportItems<Item>: Codable where Item: ExportImportItemProtocol & C
 
 }
 
-final class Features {
+@MainActor final class Features {
 
     static public func export(items: ADFetchCollection) {
         do {

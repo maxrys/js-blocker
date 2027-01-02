@@ -7,7 +7,7 @@ import SwiftUI
 
 extension Color {
 
-    enum ScriptsPanelColorSet {
+    @MainActor enum ScriptsPanelColorSet {
         static var defaultBackground = Color("color ScriptsPanel Default Background")
     }
 

@@ -14,9 +14,11 @@ extension SFSafariApplication {
                 if let error = error {
                     Logger.customLog("Error reload blocking rules: \(error)")
                 } else {
-                    let items = AllowedDomains.selectAll()
-                    let JSON = String(data: items.blockingRulesJSON, encoding: .utf8)
-                    Logger.customLog("Reload blocking rules: \(JSON ?? NOT_APPLICABLE)")
+                    Task { @MainActor in
+                        let items = AllowedDomains.selectAll()
+                        let JSON = String(data: items.blockingRulesJSON, encoding: .utf8)
+                        Logger.customLog("Reload blocking rules: \(JSON ?? NOT_APPLICABLE)")
+                    }
                 }
             })
         }
@@ -33,14 +35,17 @@ extension SFSafariApplication {
         )
     --------------------------------------------------------------------- */
 
-    static func domainCurrentGetWithCompletionHandler(completionHandler: @escaping (String?) -> Void) {
+    static func domainCurrentGetWithCompletionHandler(completionHandler: @Sendable @escaping (String?) -> Void) {
         SFSafariApplication.getActiveWindow(completionHandler: { window in
             window?.getActiveTab(completionHandler: { tab in
                 tab?.getActivePage(completionHandler: { page in
                     page?.getPropertiesWithCompletionHandler({ properties in
-                        completionHandler(
-                            properties?.url?.host
-                        )
+                        let host = properties?.url?.host
+                        Task { @MainActor in
+                            completionHandler(
+                                host
+                            )
+                        }
                     })
                 })
             })
